@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | SPORTPAR</title>
+    <link rel="stylesheet" href="style-login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <h1>SPORT<span>PAR</span></h1>
+                <p>BIENVENIDO ATLETA</p>
+            </div>
+
+            <form id="loginForm">
+    <div class="input-group">
+        <label for="username">USUARIO</label>
+        <input type="text" id="username" placeholder="Tu usuario (admin)" required>
+    </div>
+
+    <div class="input-group">
+        <label for="password">CONTRASEÑA</label>
+        <input type="password" id="password" placeholder="Tu clave (1234)" required>
+    </div>
+
+    <button type="button" onclick="validarAcceso()" class="btn-login">INGRESAR AL CATÁLOGO</button>
+    
+    <p id="error-msg" style="color: #ff2d2d; font-size: 0.8rem; margin-top: 15px; display: none;">
+        Datos incorrectos. Intenta de nuevo.
+    </p>
+</form>
+
+<script>
+    function validarAcceso() {
+        const user = document.getElementById('username').value;
+        const pass = document.getElementById('password').value;
+
+        // Aquí pones el usuario y contraseña que tú quieras
+        if (user === "admin" && pass === "1234") {
+            window.location.href = "home.html"; // Redirige al catálogo
+        } else {
+            const error = document.getElementById('error-msg');
+            error.style.display = 'block';
+            // Efecto de vibración si falla
+            document.querySelector('.login-box').classList.add('shake');
+            setTimeout(() => {
+                document.querySelector('.login-box').classList.remove('shake');
+            }, 500);
+        }
+    }
+</script>
+        </div>
+    </div>
+
+
+
+</body>
+</html>
